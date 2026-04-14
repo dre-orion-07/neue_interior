@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial scale-1.0">
+    <title>NEUE INTERIORS</title>
+
+   <style>
+
+    /*REST*/
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body{
+      font-family: 'Segoe UI', sans-serif;
+      background: #ffffff;
+      color: #0f2f24;
+    }
+
+    /*COLOR*/
+    :root{
+      --green:#0f2f24;
+      --white:#ffffff;
+      color: #0f2f24;
+      --gold: #c9a24d;
+    }
+
+    /*NAVBAR*/
+    .navbar{
+      position: absolute;
+      width: 100%;
+      padding: 25px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .logo img{
+      height: 80px;
+      
+    }
+
+    /*NAV LINK*/
+    .nav-links{
+      list-style: none;
+      display: flex;
+      gap: 100px;
+    }
+
+    .nav-links a{
+      text-decoration: none;
+      color: var(--green);
+      font-weight: 500;
+      font-size: 20px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    /*Hover underline animation*/
+    .nav-links a::after{
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      background: var(--white);
+      left: 0;
+      bottom: -6px;
+      transition: width 0.3 ease;
+    }
+
+    .nav-links a:hover::after{
+      width: 100%;
+    }
+
+    /*HERO SECTIO*/
+
+    .hero{
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      padding: 0 60px;
+      overflow: hidden;
+    }
+
+    /*Backgound image*/
+    .hero-bg{
+      position: absolute;
+      width: 100vw;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      top: 0;
+      left: 0;
+      z-index: -2;
+    }
+
+    /*overlay for luxury dark feel*/
+    .hero-overlay{
+      position: absolute;
+      width: 100vw;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      background: rgba(105, 105, 105, 0.5);
+
+    }
+  
+
+    /*HERO CONTENT*/
+    .hero-content{
+      max-width: 600px;
+      color: var(--white);
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    .hero-content h1{
+      font-size: 3.2rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #f5f5f5;
+    }
+
+    .hero-content p {
+      font-size: 1.05rem;
+      margin-bottom: 35px;
+      color: #f5f5f5;
+    }
+
+    /*BUTTON*/
+    .hero-buttons{
+      display: flex;
+      gap: 20px;
+      color: var(--green);
+    }
+
+
+    .btn{
+      padding: 14px 32px;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+
+    .btn.primary{
+      color: var(--green);
+    }
+
+    .btn.outline{
+      color: var(--green);
+    }
+
+    .btn.primary:hover{
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--white);
+    }
+
+
+    .btn.outline:hover{
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--white);
+    }
+
+
+    /*ANIMATION*/
+    @keyframes fadeUp{
+      from{
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to{
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /*RESPONSIVE*/
+    @media (max-width:768px){
+      .navbar{
+        padding: 20px 30px;
+      }
+
+      .nav-links{
+        gap: 20px;
+      }
+
+      .hero{
+        padding: 0 30px;
+      }
+
+
+      .hero-content h1{
+        font-size: 2.3rem;
+      }
+    }
+
+    /*PORTFOLIO SECTION*/
+    .portfolio-section{
+      padding: 120px 70px;
+      background: #ffffff;
+    }
+
+    .portfolio-heading{
+      width: 100%;
+      text-align: center;
+      font-size: 3.5rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      margin-bottom: 80px;
+      color: #0f2f24;
+      position: relative;
+    }
+
+    .portfolio-heading::after{
+      content: "";
+      display: block;
+      width: 500px;
+      height: 2px;
+      background: var(--gold);
+      margin: 20px auto 0;
+    }
+
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 40px;
+      align-items: start;
+
+    }
+
+    .portfolio-item{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .portfolio-title{
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--green);
+      position: relative;
+      width: fit-content;
+      cursor: pointer;
+
+    }
+
+    .portfolio-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.35s ease;
+    }
+
+    .portfolio-card {
+      position: relative;
+      width: 100%;
+      height: 650px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .portfolio-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .portfolio-overlay{
+      position: absolute;
+      inset: 0;
+      background: rgba(15,47,36,0.75);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      padding: 30px;
+    }
+
+    .portfolio-overlayh3{
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .portfolio-overlay p{
+      font-size: 0.95rem;
+      line-height: 1.6;
+      max-width: 260px;
+    }
+
+    .portfolio-card:hover img {
+  transform: scale(1.08);
+}
+
+.portfolio-item:hover .portfolio-title::after {
+  width: 100%;}
+
+.portfolio-card:hover .portfolio-overlay {
+  opacity: 1;}
+
+  @media (max-width: 900px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-card {
+    height: 380px;
+  }
+}
+
+   </style> 
+  </head>
+  <body>
+    <!--NAVIGATION-->
+    <header class="navbar">
+      <div class="logo">
+        <!--INSERT IMAGE-->
+        <img src="LOGO.png" alt="neue interior logo">
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Portfolio</a></li>
+          <li><a href="#">Team</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!--HERO SECTION-->
+    <section class="hero">
+      <!--BACKGROUND IMAGE-->
+      <div class="hero-overlay"></div>
+
+      <!--INTERIOR IMAGE-->
+      <img class="hero-bg" src="INTERIOR.jpg" alt="interior design">
+
+      <div class="hero-content">
+        <h1>Refine Space.<br>Timeless Living</h1>
+        <p>Luxury interior design craft with precision,calm and elegance</p>
+
+        <div class="hero-button">
+          <a href="#" class="btn primary">View portfolio</a>
+          <a href="#" class="btn outline">Contact Us</a>
+        </div>
+      </div>
+
+
+     </section>
+
+     <!--PORTFOLIO SECTION-->
+     <section class="portfolio-section">
+
+      
+        <h2 class="portfolio-heading">Our Portfolio</h2>
+      
+
+      <div class="portfolio-grid">
+
+        <!--EXTERIOR-->
+        <div class="portfolio-item">
+          <h3 class="portfolio-title">EXTERIOR</h3>
+          <div class="portfolio-card">
+          <img src="EXTERIOR.png" alt="Exterior Design">
+          <div class="portfolio-overlay">
+            <p>Location: Lekki</p>
+              <p>Client: Mr Ojo</p> 
+              <p>Description:We designed clean horizontal volumes with recessed balconies, glass balustrades, and warm lighting to enhance elegance. Natural ventilation, layered greenery, and shaded terraces improve comfort, while neutral tones and wood accents create a modern, welcoming façade.</p>
+          
+          </div>
+        </div>
+        </div>
+        
+
+        <!--INTERIOR-->
+        <div class="portfolio-item">
+          <h3 class="portfolio-title">INTERIOR</h3>
+          <div class="portfolio-card">
+          <img src="INTERIOR IMG.jpg" alt="Interior Design">
+          <div class="portfolio-overlay">
+            <p>Location: Ajah</p>
+              <p>Client: Mr Sola</p>
+              <p>Description: we designed a refined interior space for calm,luxury everyday living enviroment.</p>
+          </div>
+        </div>
+        </div>
+        
+
+        <!--COMMERCIAL-->
+        <div class="portfolio-item">
+          <h3 class="portfolio-title">COMMERCIAL</h3>
+          <div class="portfolio-card">
+          <img src="COMMERCIAL.png" alt="Commercial Design">
+          <div class="portfolio-overlay">
+            <p>Location: Ikeja</p>
+              <p>Client: Mrs Grace</p>
+              <p>Description: we designed a state of the art luxury fasghion house with elegance and flow. Clear sightlines, comfortable seating, and warm materials enhance customer comfort, while refined displays and lighting elevate product presentation and overall appeal.</p>
+          </div>
+        </div>
+        </div>
+        
+
+
+
+      </div>
+     </section>
+  </body>
+</html>
